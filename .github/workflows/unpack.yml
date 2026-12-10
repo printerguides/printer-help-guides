@@ -1,0 +1,32 @@
+name: Unpack uploaded site zip
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.zip']
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into the repository root
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            rm -rf /tmp/site && mkdir -p /tmp/site
+            unzip -o "$z" -d /tmp/site
+            src=/tmp/site
+            [ -d /tmp/site/printer-help ] && src=/tmp/site/printer-help
+            cp -r "$src"/. .
+            git rm -q "$z"
+          done
+          rm -rf site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack site files from zip" || echo "Nothing to commit"
+          git push
