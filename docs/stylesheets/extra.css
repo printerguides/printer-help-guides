@@ -1,0 +1,19 @@
+.hero {
+  padding: 1.5rem 0 0.5rem;
+}
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.hero p {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+.md-typeset .grid.cards > ul > li {
+  border-radius: 10px;
+}
+.md-typeset .quick-checks {
+  border-left: 4px solid var(--md-accent-fg-color);
+  padding-left: 1rem;
+}

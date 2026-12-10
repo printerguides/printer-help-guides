@@ -1,0 +1,90 @@
+site_name: Printer Help Guides
+site_description: Free, independent printer troubleshooting guides in plain language.
+# Change this to your Read the Docs URL once the project is imported:
+site_url: https://your-project.readthedocs.io/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    logo: material/printer
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+copyright: >
+  Independent help site. Not affiliated with or endorsed by any printer
+  manufacturer. All trademarks belong to their owners.
+
+nav:
+  - Home: index.md
+  - Connection & network:
+      - connection/index.md
+      - Printer offline: connection/printer-offline.md
+      - Wi-Fi connection failed: connection/wifi-connection-failed.md
+  - Printing problems:
+      - printing/index.md
+      - Print jobs stuck in queue: printing/stuck-queue.md
+      - Printer prints blank pages: printing/blank-pages.md
+  - Paper:
+      - paper/index.md
+      - Paper jam: paper/paper-jam.md
+  - Print quality:
+      - quality/index.md
+      - Faded, streaky or blurry prints: quality/faded-streaky.md
+  - Ink & toner:
+      - ink/index.md
+      - Cartridge not recognised: ink/cartridge-not-recognised.md
+  - Drivers & software:
+      - drivers/index.md
+      - Printer driver unavailable: drivers/driver-unavailable.md
+      - Not working after a Windows update: drivers/after-windows-update.md
+  - Scanning:
+      - scanning/index.md
+      - Scanner not detected: scanning/scanner-not-detected.md
+  - Phones & computers:
+      - devices/index.md
+      - Print from iPhone or Android: devices/print-from-phone.md
+  - Maintenance:
+      - maintenance/index.md
+      - Clean the print head: maintenance/clean-print-head.md
+  - Official support by brand: brands.md
+  - About: about.md
